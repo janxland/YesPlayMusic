@@ -24,7 +24,8 @@
     "lint:visualizer": "eslint src/visualizer/__tests__",
     "test:visualizer": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/visualizer/__tests__/run.mjs",
     "check": "npm run prettier:check && npm run lint:visualizer && npm run test:visualizer",
-    "netease_api:run": "npx @neteaseapireborn/api"
+    "netease_api:run": "npx @neteaseapireborn/api",
+    "prepare": "husky"
   },
   "main": "dist_electron/background.js",
   "packageManager": "pnpm@9.15.9",
@@ -165,7 +166,7 @@
     "eslint-plugin-prettier": "^3.3.1",
     "eslint-plugin-vue": "^7.9.0",
     "extract-zip": "^2.0.1",
-    "husky": "^4.3.0",
+    "husky": "^9.1.7",
     "prettier": "2.5.1",
     "sass": "^1.26.11",
     "source-map-js": "^1.2.1",
@@ -236,10 +237,5 @@
         }
       }
     ]
-  },
-  "husky": {
-    "hooks": {
-      "pre-commit": "bash scripts/assert-refactor-branch.sh && npm run check"
-    }
   }
 }

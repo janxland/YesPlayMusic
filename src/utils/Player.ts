@@ -1178,22 +1178,23 @@ export default class {
     this._replaceCurrentTrack(id);
   }
   playIntelligenceListById(id, trackID = 'first', noCache = false) {
-    loadPlaylistSource('playlist', id, { noCache }).then(({ trackIDs }) => {
-      if (trackIDs.length === 0) return;
-      // 心动模式从当前歌单随机挑一首作为「心动起点」
-      const seedID = trackIDs[Math.floor(Math.random() * trackIDs.length)];
-      intelligencePlaylist({ id: seedID, pid: id })
-        .then(result => {
-          const ids = result.data.map(t => t.id);
-          this.replacePlaylist(ids, id, 'playlist', trackID);
-        })
-        .catch(err => {
-          console.warn(
-            '[Player] intelligence playlist failed:',
-            err?.message || err
-          );
-        });
-    })
+    loadPlaylistSource('playlist', id, { noCache })
+      .then(({ trackIDs }) => {
+        if (trackIDs.length === 0) return;
+        // 心动模式从当前歌单随机挑一首作为「心动起点」
+        const seedID = trackIDs[Math.floor(Math.random() * trackIDs.length)];
+        intelligencePlaylist({ id: seedID, pid: id })
+          .then(result => {
+            const ids = result.data.map(t => t.id);
+            this.replacePlaylist(ids, id, 'playlist', trackID);
+          })
+          .catch(err => {
+            console.warn(
+              '[Player] intelligence playlist failed:',
+              err?.message || err
+            );
+          });
+      })
       // 外层 loadPlaylistSource 失败同样不能悬空（与 _playResource 口径一致）
       .catch(err => {
         console.warn(

@@ -69,10 +69,12 @@ const playNextList = computed(function playNextList() {
 });
 
 const playNextTracks = computed(function playNextTracks() {
-  return playNextList.value
-    .map(tid => tracks.value.find(t => t.id === tid))
-    // 详情接口响应前的占位 undefined 会让 TrackListItem 读 track.id 崩渲染，先过滤
-    .filter(t => t);
+  return (
+    playNextList.value
+      .map(tid => tracks.value.find(t => t.id === tid))
+      // 详情接口响应前的占位 undefined 会让 TrackListItem 读 track.id 崩渲染，先过滤
+      .filter(t => t)
+  );
 });
 
 function loadTracks() {

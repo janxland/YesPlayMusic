@@ -194,20 +194,20 @@ export const useLikedStore = defineStore('liked', () => {
       };
       const dataType = { 0: 'allData', 1: 'weekData' };
       if (result[0] && result[1]) {
-      for (let i = 0; i < result.length; i++) {
-        // 接口异常体里可能没有 allData/weekData 字段
-        const list = result[i]?.[dataType[i]];
-        if (!Array.isArray(list)) continue;
-        // 单条记录缺 song（异常体）时跳过该条，不让整份播放历史加载失败
-        const songData = list
-          .filter((item: any) => item?.song)
-          .map((item: any) => {
-            const song = item.song;
-            song.playCount = item.playCount;
-            return song;
-          });
-        data[dataType[i]] = songData;
-      }
+        for (let i = 0; i < result.length; i++) {
+          // 接口异常体里可能没有 allData/weekData 字段
+          const list = result[i]?.[dataType[i]];
+          if (!Array.isArray(list)) continue;
+          // 单条记录缺 song（异常体）时跳过该条，不让整份播放历史加载失败
+          const songData = list
+            .filter((item: any) => item?.song)
+            .map((item: any) => {
+              const song = item.song;
+              song.playCount = item.playCount;
+              return song;
+            });
+          data[dataType[i]] = songData;
+        }
         updateLikedXXX({
           name: 'playHistory',
           data: data,

@@ -217,7 +217,8 @@ export default {
       title: 'OSDLyrics Desteği',
       desc1:
         'Yalnızca Linux ortamında geçerlidir. Etkinleştirildiğinde şarkı sözü dosyaları yerel konuma indirilir ve oynatıcı açılırken OSDLyrics başlatılmaya çalışılır.',
-      desc2: 'Devam etmeden önce OSDLyrics uygulamasını doğru şekilde yüklediğinizden emin olun.',
+      desc2:
+        'Devam etmeden önce OSDLyrics uygulamasını doğru şekilde yüklediğinizden emin olun.',
     },
     unm: {
       enable: 'Enable',

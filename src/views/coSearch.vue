@@ -152,45 +152,47 @@ function fetchData(isPush = false) {
       keywords: keywords.value || '群青',
       type: typeTable[type.value],
     },
-  }).then(data => {
-    // 已过期代次（路由已变）的响应直接丢弃
-    if (token !== reqToken.value) return;
-    // 局部改名避免遮蔽同名 ref（原 this.result 与 then 回调的 result 是两个东西）
-    const res = data.result;
-    hasMore.value = res.hasMore ?? true;
-    switch (type.value) {
-      case 'musicVideos':
-        if (isPush) result.value.push(...(res.mvs ?? []));
-        else result.value = res.mvs ?? [];
-        if (res.mvCount <= result.value.length) {
-          hasMore.value = false;
-        }
-        break;
-      case 'artists':
-        if (isPush) result.value.push(...(res.artists ?? []));
-        else result.value = res.artists ?? [];
-        break;
-      case 'albums':
-        if (isPush) result.value.push(...(res.albums ?? []));
-        else result.value = res.albums ?? [];
-        if (res.albumCount <= result.value.length) {
-          hasMore.value = false;
-        }
-        break;
-      case 'tracks':
-        if (isPush) result.value.push(...(res.songs ?? []));
-        // 首屏赋值：异常体缺 songs 时 undefined 会直达 TrackList 渲染
-        else result.value = res.songs ?? [];
-        break;
-      case 'playlists':
-        if (isPush) result.value.push(...(res.playlists ?? []));
-        else result.value = res.playlists ?? [];
-        break;
-    }
-  }).catch(err => {
-    console.warn('[coSearch]', err?.message || err);
-    useUiStore().showToast('搜索失败，请检查网络后重试');
-  });
+  })
+    .then(data => {
+      // 已过期代次（路由已变）的响应直接丢弃
+      if (token !== reqToken.value) return;
+      // 局部改名避免遮蔽同名 ref（原 this.result 与 then 回调的 result 是两个东西）
+      const res = data.result;
+      hasMore.value = res.hasMore ?? true;
+      switch (type.value) {
+        case 'musicVideos':
+          if (isPush) result.value.push(...(res.mvs ?? []));
+          else result.value = res.mvs ?? [];
+          if (res.mvCount <= result.value.length) {
+            hasMore.value = false;
+          }
+          break;
+        case 'artists':
+          if (isPush) result.value.push(...(res.artists ?? []));
+          else result.value = res.artists ?? [];
+          break;
+        case 'albums':
+          if (isPush) result.value.push(...(res.albums ?? []));
+          else result.value = res.albums ?? [];
+          if (res.albumCount <= result.value.length) {
+            hasMore.value = false;
+          }
+          break;
+        case 'tracks':
+          if (isPush) result.value.push(...(res.songs ?? []));
+          // 首屏赋值：异常体缺 songs 时 undefined 会直达 TrackList 渲染
+          else result.value = res.songs ?? [];
+          break;
+        case 'playlists':
+          if (isPush) result.value.push(...(res.playlists ?? []));
+          else result.value = res.playlists ?? [];
+          break;
+      }
+    })
+    .catch(err => {
+      console.warn('[coSearch]', err?.message || err);
+      useUiStore().showToast('搜索失败，请检查网络后重试');
+    });
 }
 
 // onWatcherCleanup：watcher 下次重跑（路由再变）或停止时，先作废在飞请求的落地资格再发起新查询

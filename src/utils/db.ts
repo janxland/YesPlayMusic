@@ -180,7 +180,9 @@ export function cacheTrackDetail(track, privileges) {
       })
     )
     // fire-and-forget 写缓存，失败只降级（下次请求走网络），不能悬成 unhandled rejection
-    .catch(err => console.warn('[debug][db.js] cache track detail failed:', err));
+    .catch(err =>
+      console.warn('[debug][db.js] cache track detail failed:', err)
+    );
 }
 
 export function getTrackDetailFromCache(ids) {
@@ -273,7 +275,5 @@ export function countDBSize() {
 
 export function clearDB() {
   // clear() 本身异步，不等待的话调用方清完立即统计会读到清空前的旧值
-  return getDb().then(db =>
-    Promise.all(db.tables.map(table => table.clear()))
-  );
+  return getDb().then(db => Promise.all(db.tables.map(table => table.clear())));
 }

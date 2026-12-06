@@ -7,7 +7,10 @@ export function readLocalStorageJSON<T>(key: string, fallback: T): T {
   try {
     return JSON.parse(raw) as T;
   } catch (err) {
-    console.warn(`[storage] localStorage['${key}'] JSON 解析失败，已重置:`, err);
+    console.warn(
+      `[storage] localStorage['${key}'] JSON 解析失败，已重置:`,
+      err
+    );
     localStorage.removeItem(key);
     return fallback;
   }

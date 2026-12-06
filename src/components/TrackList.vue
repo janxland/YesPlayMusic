@@ -226,7 +226,12 @@ function playThisListByTrack(track) {
     return _track.playable == 1;
   });
   // playlistSourceID 必须是 id：传对象会让 goToListSource 产出 "/artist/[object Object]"
-  player.value.replacePlaylist(tracks, track.id || track.songId, 'artist', track);
+  player.value.replacePlaylist(
+    tracks,
+    track.id || track.songId,
+    'artist',
+    track
+  );
 }
 
 function playThisList(trackID) {
