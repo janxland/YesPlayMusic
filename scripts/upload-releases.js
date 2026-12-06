@@ -1,10 +1,10 @@
 // upload-releases.js - 上传桌面客户端安装包到 COS releases/ 目录
 // 用法: node scripts/upload-releases.js <文件...>（pnpm electron:build-* 之后执行）
-// 走与 deploy-cdn 相同的 OAuth→STS 链路，权限收敛到 <COS_PREFIX>/releases。
+// 走 @roginx/deploy-kit 的 OAuth→STS 链路，权限收敛到 <COS_PREFIX>/releases。
 const fs = require('fs');
 const path = require('path');
 const COS = require('cos-nodejs-sdk-v5');
-const { getTempCredentials } = require('./cos-sts');
+const { fetchTempCredentials } = require('@roginx/deploy-kit');
 
 const BASE_PREFIX = (process.env.COS_PREFIX || 'www/music/dist').replace(/\/+$/, '');
 const RELEASE_PREFIX = `${BASE_PREFIX}/releases`;
@@ -51,7 +51,10 @@ async function upload(filePath, keyName) {
   console.log(
     `🔐 STS 临时密钥（prefix=${RELEASE_PREFIX}）... ${path.basename(filePath)} ${(stat.size / 1024 / 1024).toFixed(1)}MB`
   );
-  const cred = await getTempCredentials(RELEASE_PREFIX);
+  const cred = await fetchTempCredentials({
+    configName: process.env.COS_CONFIG_NAME || 'music',
+    prefix: RELEASE_PREFIX,
+  });
   const cos = new COS({
     SecretId: cred.secretId,
     SecretKey: cred.secretKey,
