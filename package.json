@@ -152,7 +152,7 @@
     "@babel/parser": "^7.29.9",
     "@babel/traverse": "^8.0.6",
     "@babel/types": "^8.0.6",
-    "@roginx/deploy-kit": "github:janxland/deploy-kit#v1.0.1",
+    "@roginx/deploy-kit": "github:janxland/deploy-kit#v1.0.3",
     "@types/node": "^22.20.5",
     "@vitejs/plugin-vue": "^6.0.0",
     "babel-eslint": "^10.1.0",
