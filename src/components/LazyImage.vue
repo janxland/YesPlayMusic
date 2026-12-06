@@ -102,9 +102,7 @@ const rootClass = computed(function rootClass() {
 function isNearViewport(el) {
   const rect = el.getBoundingClientRect();
   return (
-    rect.width > 0 &&
-    rect.top < window.innerHeight + 200 &&
-    rect.bottom > -200
+    rect.width > 0 && rect.top < window.innerHeight + 200 && rect.bottom > -200
   );
 }
 

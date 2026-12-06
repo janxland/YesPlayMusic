@@ -1,0 +1,2 @@
+#!/bin/sh
+bash scripts/assert-refactor-branch.sh && npm run check

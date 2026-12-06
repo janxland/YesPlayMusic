@@ -74,9 +74,7 @@ const nextTrackCover = computed(function nextTrackCover() {
   // _personalFMNextTrack 初始为 {id:0}、加载失败会被置 undefined，
   // 链式取值必须兜底，否则 undefined.replace 在渲染期抛 TypeError 打崩 FM 卡片
   const picUrl = player.value._personalFMNextTrack?.album?.picUrl;
-  return picUrl
-    ? `${picUrl.replace('http://', 'https://')}?param=512y512`
-    : '';
+  return picUrl ? `${picUrl.replace('http://', 'https://')}?param=512y512` : '';
 });
 
 function play() {

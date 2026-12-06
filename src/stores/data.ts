@@ -11,9 +11,7 @@ export const useDataStore = defineStore('data', () => {
     readLocalStorageJSON('data', initLocalStorage.data)
   );
 
-  const lastfm = ref<Record<string, any>>(
-    readLocalStorageJSON('lastfm', {})
-  );
+  const lastfm = ref<Record<string, any>>(readLocalStorageJSON('lastfm', {}));
 
   // 仅 data 深度写回；lastfm 由视图回调手动落盘，保持原行为
   watch(data, d => localStorage.setItem('data', JSON.stringify(d)), {
